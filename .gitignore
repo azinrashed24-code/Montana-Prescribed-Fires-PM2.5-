@@ -1,0 +1,6 @@
+*.pyc
+__pycache__/
+.DS_Store
+data/gamm/csv/step05_gamm_model_data.csv
+data/gamm/csv/*.rds
+data/gamm/png/
