@@ -1,5 +1,7 @@
 # Montana prescribed fire and wildfire PM2.5, 2014–2024
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030029.svg)](https://doi.org/10.5281/zenodo.25030029)
+
 Analysis code and derived tables for Montana prescribed fire and wildfire PM2.5, 2014–2024.
 
 ## Run order (one command)
@@ -240,6 +242,10 @@ Results are in `completeness_sensitivity/RESULTS.txt`,
 - R 4.5.1, mgcv 1.9.3 (`bam`, fREML) — GAMM only
 
 Main hourly GAMM (M4): fire–monitor pairs within 100 km; random intercepts for fire and monitor; no two-dimensional interaction terms.
+
+## How to cite
+
+Rashed, A., Powell, S., & Intemann, K. (2026). *Montana prescribed fire and wildfire PM2.5 analysis code, 2014–2024* (v1.1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25030029
 
 ## License
 
