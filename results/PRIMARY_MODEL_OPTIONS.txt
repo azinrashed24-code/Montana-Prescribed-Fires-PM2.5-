@@ -1,0 +1,18 @@
+Primary-model options.
+
+Choosing the primary analysis is a methodological decision for the author.
+The code will not auto-select. Both options remain reproducible.
+
+A. Name-year fire_id (cohort|name|year)
+   During: 4.55 (2.91–6.19), n = 4186 / 1547.
+   Join can duplicate same-name same-year burns (CHL #12 2021).
+
+B. Event-date event_id (cohort|name|year|date)
+   During: 4.45 (2.82–6.09), n = 4165 / 1549 / 1548.
+   Same-event covariates; extras = 0.
+   WF winds from the name-year table, not Stage B.
+   Fuel is fire-year, not date-specific.
+
+Rebuild A: python code/run_analysis.py
+Rebuild B: python code/fit_event_date.py
+Comparison (does not replace 4.55): python code/fit_event_id_sensitivity.py

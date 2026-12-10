@@ -1,0 +1,14 @@
+Figure 1 hexagon overlap check.
+
+The hex index and center spacing are flat-top (x = 3/2 q R).
+Corners must start at 0° (east). Pointy-top corners (−30°) on that
+grid overlap neighboring polygons instead of meeting along an edge.
+
+Overlap with pointy-top corners (bug): 2.393%
+Overlap with flat-top corners (current): 0.0000%
+
+Neighboring hexes should meet along edges. Tolerance: < 0.05%.
+Status: PASS
+
+This supports the hexagon geometry correction; it does not by itself
+verify fire locations, state boundaries, or final map appearance.

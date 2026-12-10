@@ -1,0 +1,9 @@
+contrast,linear_predictor_ug_m3
+"Before, not downwind (reference)",4.08602565783555
+"During, not downwind",4.367374829806104
+"During, downwind",4.178123749583909
+"After, not downwind",4.450632288291404
+"After, downwind",4.43840795760924
+"During minus Before, not downwind",0.281349171970554
+"During minus Before, downwind",0.3979857498002689
+Extra During effect at downwind (interaction),0.116636577829715

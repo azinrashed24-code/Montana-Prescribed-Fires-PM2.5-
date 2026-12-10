@@ -1,0 +1,112 @@
+Item,Got,Expected,Status
+Table 1 source RX n,1942,1942,PASS
+Table 1 source WF n,308,308,PASS
+Table 1 RX median ha,6.7,6.7,PASS
+Table 1 RX IQR q25,0.4,0.4,PASS
+Table 1 RX IQR q75,28.3,28.3,PASS
+Table 1 WF median ha,1427.3,1427.3,PASS
+Table 1 WF IQR q25,690,690,PASS
+Table 1 WF IQR q75,3286,3286,PASS
+Table 1 RX linkages,8122,8122,PASS
+Table 1 WF linkages,361,361,PASS
+Table 1 RX fires,1912,1912,PASS
+Table 1 WF fires,179,179,PASS
+Table 1 RX monitors,25,25,PASS
+Table 1 WF monitors,16,16,PASS
+Unadjusted during RX,0.31,0.31,PASS
+Unadjusted during WF,4.42,4.42,PASS
+Unadjusted during n RX,8056,8056,PASS
+Unadjusted during n WF,359,359,PASS
+Unadjusted peak RX,2.05,2.05,PASS
+Unadjusted peak WF,9.47,9.47,PASS
+Unadjusted after RX,0.33,0.33,PASS
+Unadjusted after WF,9.48,9.48,PASS
+Unadjusted after n RX,8086,8086,PASS
+Unadjusted after n WF,359,359,PASS
+Adjusted during,4.55,4.55,PASS
+Adjusted during CI low,2.91,2.91,PASS
+Adjusted during CI high,6.19,6.19,PASS
+Adjusted during n,4186,4186,PASS
+Adjusted during fires,1547,1547,PASS
+Adjusted peak,7.68,7.68,PASS
+Adjusted peak CI low,5.24,5.24,PASS
+Adjusted peak CI high,10.12,10.12,PASS
+Adjusted after,11.01,11.01,PASS
+Adjusted after CI low,6.61,6.61,PASS
+Adjusted after CI high,15.4,15.4,PASS
+Adjusted after n,4191,4191,PASS
+Adjusted after fires,1548,1548,PASS
+Interaction during,0.26,0.26,PASS
+Interaction CI low,-0.7,-0.7,PASS
+Interaction CI high,1.23,1.23,PASS
+Overlap lo ha,414,414,PASS
+Overlap hi ha,3355,3355,PASS
+Overlap n,247,247,PASS
+Overlap fires,129,129,PASS
+Interaction peak,0.66,0.66,PASS
+Interaction after,0.98,0.98,PASS
+Overlap interaction peak,1.88,1.88,PASS
+Overlap interaction after,-0.03,-0.03,PASS
+Recovery n RX,4885,4885,PASS
+Recovery n WF,351,351,PASS
+Recovery median RX,1,1.0,PASS
+Recovery median WF,2,2.0,PASS
+Recovery censored RX %,9.4,9.4,PASS
+Recovery censored WF %,27.9,27.9,PASS
+Hours >12 RX %,8.6,8.6,PASS
+Hours >12 WF %,41.4,41.4,PASS
+Hours >35 RX %,0.3,0.3,PASS
+Hours >35 WF %,9.8,9.8,PASS
+GAMM M4 hours,379433,379433,PASS
+GAMM M4 fires,761,761,PASS
+GAMM M4 monitors,21,21,PASS
+S3 primary n,4186,4186,PASS
+S3 primary fires,1547,1547,PASS
+S3 primary estimate,4.55,4.55,PASS
+S2 300 km n,4186,4186,PASS
+S2 300 km fires,1547,1547,PASS
+Merge unique-key extras,0,0,PASS
+Merge unique-key table extras,0,0,PASS
+Event-join extras,0,0,PASS
+Event-join complete-case extras,0,0,PASS
+CHL #12 2021-04-17 is a separate event,1,1,PASS
+CHL #12 2021-10-19 is a separate event,1,1,PASS
+Event-ID during,4.45,4.45,PASS
+Event-ID during CI low,2.82,2.82,PASS
+Event-ID during CI high,6.09,6.09,PASS
+Event-ID during n,4165,4165,PASS
+Event-ID during events,1549,1549,PASS
+Event-ID during fires,1548,1548,PASS
+Event-ID peak,7.57,7.57,PASS
+Event-ID peak CI low,5.14,5.14,PASS
+Event-ID peak CI high,10,10.0,PASS
+Event-ID after,11,11.0,PASS
+Event-ID after CI low,6.6,6.6,PASS
+Event-ID after CI high,15.4,15.4,PASS
+Event-ID after n,4170,4170,PASS
+Event-ID after events,1550,1550,PASS
+Event-ID after fires,1549,1549,PASS
+Event-date regression independently refitted,1,1,PASS
+Independent event-date extras,0,0,PASS
+Independent event-date during,4.45,4.45,PASS
+Independent event-date during CI low,2.82,2.82,PASS
+Independent event-date during CI high,6.09,6.09,PASS
+Independent event-date during n,4165,4165,PASS
+Independent event-date during events,1549,1549,PASS
+Independent event-date during fires,1548,1548,PASS
+Independent event-date peak,7.57,7.57,PASS
+Independent event-date after,11,11.0,PASS
+Independent event-date after n,4170,4170,PASS
+Independent vs Event-ID during,4.45,4.45,PASS
+Figure 1 hex overlap %,0,0.0,PASS
+Recovery missing censored RX,48,48,PASS
+Recovery missing censored WF,1,1,PASS
+Event-date RX n,3856,3856,PASS
+Event-date RX Stage B wind match,3856,3856,PASS
+Event-date WF n,309,309,PASS
+Event-date WF Stage B wind present,0,0,PASS
+Event-date WF name-year wind match,309,309,PASS
+Figure S1 300 km no-wind n,8056,8056,PASS
+Figure S1 n distance caps,4,4,PASS
+Figure S1 smallest cap km,50,50,PASS
+Figure S1 largest cap km,300,300,PASS

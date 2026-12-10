@@ -1,0 +1,14 @@
+Item,Value
+Model,"M4 full exploratory GAMM (bam, fREML, Gaussian)"
+Response,"Hourly PM₂.₅ (µg m⁻³), not a baseline-adjusted anomaly"
+Formula,"PM25 ~ phase * downwind + s(distance) + s(wind) + s(temp) + s(humidity) + s(hour, cc) + s(day_of_year, cc) + s(FireID, re) + s(MonitorID, re)"
+"Hourly observations, n","379,433"
+"Fires, n",761
+"Monitors, n",21
+Adjusted R²,0.233
+Deviance explained,23.5%
+AIC (M4),"2,514,280"
+During vs Before (not downwind),+0.28 µg m⁻³ (p < 0.001)
+After vs Before (not downwind),+0.36 µg m⁻³ (p < 0.001)
+During × downwind interaction,"+0.12 µg m⁻³ (p = 0.163, not significant)"
+Cohort note,Prescribed-fire hourly linkages (Stage F); not the daily wildfire-versus-prescribed contrast

@@ -1,0 +1,7 @@
+path,Outcome,Estimate,CI low,CI high,n linkages,n events,n fires,extra event-monitor rows,clustering
+name-year join (primary),During minus Before,4.548208320748438,2.9098083283215637,6.186608313175313,4186,1547,1547,30,fire_id = cohort|name|year
+name-year join (primary),Peak daily minus Before,7.678900357648741,5.2393919295988685,10.118408785698614,4186,1547,1547,30,fire_id = cohort|name|year
+name-year join (primary),After minus Before,11.007844007036203,6.61227137735158,15.403416636720827,4191,1548,1548,30,fire_id = cohort|name|year
+unique name+year+monitor (sensitivity only),During minus Before,4.465022439681496,2.829804210935989,6.100240668427003,4156,1547,1547,0,fire_id = cohort|name|year
+unique name+year+monitor (sensitivity only),Peak daily minus Before,7.573803038713788,5.137576387467794,10.010029689959781,4156,1547,1547,0,fire_id = cohort|name|year
+unique name+year+monitor (sensitivity only),After minus Before,11.022035335381243,6.619898831348181,15.424171839414306,4161,1548,1548,0,fire_id = cohort|name|year

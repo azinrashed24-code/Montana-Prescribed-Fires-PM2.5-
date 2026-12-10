@@ -1,0 +1,5 @@
+Model,Model specification,"Hourly observations, n",AIC,ΔAIC vs best model,Deviance explained,Adjusted R²
+M1 — Phase only,PM₂.₅ ~ fire phase (Before reference),379433,2613724.2,99444.2,0.2%,0.2%
+M2 — Phase + linear weather,"M1 + linear wind speed, temperature, and humidity",379433,2608727.6,94447.6,1.5%,1.5%
+M3 — Phase + weather + random effects,M2 + random intercepts for fire ID and monitor ID,379433,2523905.3,9625.3,21.5%,21.4%
+M4 — Full exploratory GAMM,"M3 extended with phase × downwind interaction, distance/weather/hour/season smooth terms, and fire/monitor random effects",379433,2514280.0,0.0,23.5%,23.3%

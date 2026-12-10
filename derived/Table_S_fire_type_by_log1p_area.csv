@@ -1,0 +1,7 @@
+Sample,Outcome,Interaction coefficient (µg m⁻³ per unit log(1+ha)),95% CI,p,Fire–monitor observations,n fires
+Full complete case,During minus Before,+0.26,−0.70 to 1.23,0.594,"4,186","1,547"
+Full complete case,Maximum daily during minus Before,+0.66,−1.04 to 2.37,0.446,"4,186","1,547"
+Full complete case,After minus Before,+0.98,−0.99 to 2.96,0.328,"4,191","1,548"
+Common support (414–3,355 ha),During minus Before,+0.66,−1.94 to 3.25,0.619,247,129
+Common support (414–3,355 ha),Maximum daily during minus Before,+1.88,−2.36 to 6.12,0.384,247,129
+Common support (414–3,355 ha),After minus Before,−0.03,−7.00 to 6.93,0.992,247,129

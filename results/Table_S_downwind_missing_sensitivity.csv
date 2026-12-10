@@ -1,0 +1,7 @@
+Outcome,Treatment,Estimate,CI low,CI high,n linkages,n fires
+During minus Before,"fillna(0), primary",4.548208320748438,2.9098083283215637,6.186608313175313,4186,1547
+During minus Before,drop missing downwind (sensitivity only),4.548208320748438,2.9098083283215637,6.186608313175313,4186,1547
+Peak daily minus Before,"fillna(0), primary",7.678900357648741,5.2393919295988685,10.118408785698614,4186,1547
+Peak daily minus Before,drop missing downwind (sensitivity only),7.678900357648741,5.2393919295988685,10.118408785698614,4186,1547
+After minus Before,"fillna(0), primary",11.007844007036203,6.61227137735158,15.403416636720827,4191,1548
+After minus Before,drop missing downwind (sensitivity only),11.007844007036203,6.61227137735158,15.403416636720827,4191,1548

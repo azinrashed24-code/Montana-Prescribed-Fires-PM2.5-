@@ -1,0 +1,66 @@
+Independent event-date refit from packaged event-level data.
+This file is written by the second command; it is not a cached copy.
+
+Command: python code/fit_event_date.py
+Working directory: package root (the folder that contains code/ and data/).
+
+SOFTWARE
+  python 3.12.10
+  pandas 3.0.2
+  numpy 2.4.2
+  statsmodels 0.14.6
+  matplotlib 3.10.8
+
+DATA
+  Event-level source: data/modeling_station_with_date.csv
+  Peak join: data/max_daily.csv on fire_cohort+Fire_Name+Fire_Year+Fire_Date+aqs_code
+  Fuel overlay: data/burned_area_fuel.csv unique on Fire_Name+Fire_Year
+  Complete-case: outcome, fuel not Unknown, log1p_area, Distance_km, wind, season, downwind
+  Formula: outcome ~ C(fire_cohort, Treatment('WFIGS_RX')) + log1p_area_ha
+    + C(Dominant_FuelGroup, Treatment('Grass')) + C(met_season, Treatment('Fall'))
+    + Distance_km + downwind_during + wind_speed_ms_during_mean
+  Clustering: event_id = cohort|name|year|date
+  Event+monitor rows: 8483
+
+EXTRAS (must be 0)
+  Before join: 0
+  After event+monitor join: 0
+  After fuel overlay: 0
+  Final table: 0
+  Complete-case during extras: 0
+
+DOWNWIND fillna(0)
+  Applied only after event+monitor uniqueness (extras=0).
+  fillna is elementwise, so it cannot mix two Fire_Date rows.
+  Missing downwind before fillna (full table): 3388
+  Of those, remaining in complete-case during: 0
+
+ESTIMATES (wildfire vs prescribed fire)
+  During: 4.45 (2.82–6.09) n=4165/1549/1548
+  Peak:   7.57 (5.14–10.00) n=4165/1549/1548
+  After:  11.00 (6.60–15.40) n=4170/1550/1549
+  Output: results/Table_event_date_coefficients.csv
+
+CHL #12 2021 (must be two events)
+  Dates: 2021-04-17, 2021-10-19
+  2021-04-17 area ha: 0.404686; season: ['Spring']
+  2021-10-19 area ha: 32.3749; season: ['Fall']
+  Shared area values: none
+  Shared peak values: none
+  Rows:
+     Fire_Date    aqs_code   area_ha met_season  delta_MaxDailyDuring_minus_Before  delta_During_minus_Before  wind_speed_ms_during_mean  downwind_during
+    2021-04-17 30-013-0001  0.404686     Spring                           4.283299                   1.531910                   3.812500                0
+    2021-04-17 30-031-0017  0.404686     Spring                          -0.108500                  -1.136278                   5.775463                1
+    2021-04-17 30-031-0019  0.404686     Spring                           3.310236                   1.961383                   6.120707                0
+    2021-04-17 30-049-0004  0.404686     Spring                           2.078641                   0.539752                        NaN                0
+    2021-04-17 30-049-0026  0.404686     Spring                           3.571090                   1.889146                        NaN                0
+    2021-04-17 30-093-0005  0.404686     Spring                           7.158839                   3.288609                   4.122967                1
+    2021-10-19 30-013-0001 32.374880       Fall                           3.575698                   1.987404                   3.403750                1
+    2021-10-19 30-031-0017 32.374880       Fall                           1.206250                   0.934028                   7.333796                0
+    2021-10-19 30-031-0019 32.374880       Fall                           3.995351                   1.641740                        NaN                0
+    2021-10-19 30-049-0004 32.374880       Fall                           2.826250                   0.820694                        NaN                0
+    2021-10-19 30-049-0026 32.374880       Fall                           3.091069                   2.006725                        NaN                0
+    2021-10-19 30-093-0005 32.374880       Fall                           8.716304                   5.742567                        NaN                0
+
+Name-year 4.55 remains the labeled primary table
+(results/Table_adjusted_wildfire_vs_rx.csv). This script does not overwrite it.

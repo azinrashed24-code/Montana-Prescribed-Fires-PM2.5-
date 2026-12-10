@@ -1,0 +1,74 @@
+Complete check workflow (package root).
+
+Commands run in this session
+  1. python code/report_event_date_covariate_provenance.py
+     started:  2026-10-27 11:16:50 -05:00
+     finished: 2026-10-27 11:16:55 -05:00
+     exit:     0
+  2. python code/fit_event_date.py
+     started:  2026-10-27 11:17:00 -05:00
+     finished: 2026-10-27 11:17:03 -05:00
+     exit:     0
+  3. python code/run_analysis.py
+     started:  2026-10-27 11:17:10 -05:00
+     finished: 2026-10-27 11:17:16 -05:00
+     exit:     0
+  4. python tests/test_primary_targets.py
+     started:  2026-10-27 11:17:20 -05:00
+     finished: 2026-10-27 11:17:21 -05:00
+     exit:     0
+
+Reviewer command (from the uploaded folder root)
+  python -m pip install -r requirements.txt
+  python code/run_analysis.py
+
+  That is the one command. data/modeling_station_with_date.csv is
+  shipped, so reconstruct is not required first. Paths are resolved
+  from each script file, not from the working directory.
+
+  Optional, same files:
+  python code/fit_event_date.py
+  python code/report_event_date_covariate_provenance.py
+  python tests/test_primary_targets.py
+
+  Optional regeneration of the shipped dated table (does not overwrite
+  data/modeling_station.csv):
+  python code/reconstruct_fire_date_from_stage_b.py
+
+Required data/ files
+  modeling_station.csv
+  modeling_station_with_date.csv
+  max_daily.csv
+  burned_area_fuel.csv
+  stage_b_daily.csv
+  stage_e_recovery.csv
+  inventory_rx.csv
+  inventory_wf.csv
+  rx_distance_wind.csv
+  bearing_panel.csv.gz
+  gamm/csv/step05_gamm_model_data.csv.gz
+  map/fire_points.csv
+  map/monitors.csv
+  map/montana.geojson
+
+Software (this run)
+  python 3.12.10
+  pandas 3.0.2
+  statsmodels 0.14.6
+  numpy 2.4.2
+  matplotlib 3.10.8
+  recorded in validation/software_versions.txt
+
+Check count
+  111 items in validation/REPRODUCTION_CHECK.csv
+  Result: PASS 111/111
+  tests/test_primary_targets.py expects 111 checks
+  Report columns: Item, Got, Expected, Status
+  Blank items: 0; blank status: 0; FAIL: 0
+
+This run executed Figure 1 maps, Figure S1, Figure S2, Figure S3,
+and the GAMM hourly n-check from packaged files in data/
+(including data/map/ and data/gamm/csv/step05_gamm_model_data.csv.gz).
+Inputs in data/ were not overwritten.
+
+PASS line: PASS: 111/111 items matched.

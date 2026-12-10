@@ -1,0 +1,21 @@
+Downwind missingness audit. Primary analysis is unchanged.
+
+No observations in the primary adjusted complete-case sample had missing downwind information. Excluding observations with missing alignment therefore did not change the primary adjusted sample or coefficients.
+
+This is consistent with zero missing-downwind observations among the 4,186 analyzed linkages.
+
+Rows in data/modeling_station.csv: 8615
+Rows with missing downwind_during in that file: 3467
+Complete-case during-minus-before sample (primary): 4186 linkages, 1547 fires
+Of those complete-case rows, originally missing downwind: 0
+
+The modeling file codes missing downwind_during as NA before load_modeling().
+load_modeling() then fillna(0): missing alignment is treated as not downwind.
+That is how the primary loader treats missing values, but it does not
+affect the 4,186 because those rows already fail other complete-case filters.
+3467 missing-downwind rows are in the full modeling table; 0 of
+those are in the 4,186 complete-case sample. The recipe still yields
+the primary 4.55 / 7.68 / 11.01.
+
+A drop-missing sensitivity is written to results/Table_S_downwind_missing_sensitivity.csv.
+That file is not the primary table.

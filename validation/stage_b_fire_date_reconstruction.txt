@@ -1,0 +1,81 @@
+Stage B as the Fire_Date source for the event-date modeling table.
+
+Name-year grain: fire_cohort + Fire_Name + Fire_Year + aqs_code.
+  File: data/modeling_station.csv (8,615 rows). This reconstruct
+  script does not overwrite that file. load_modeling() ignores Fire_Date.
+Event-date grain: the name-year grain plus Fire_Date.
+  File: data/modeling_station_with_date.csv (generated here).
+Dates are taken from data/stage_b_daily.csv only.
+Inventory and max_daily are not used to fill missing dates.
+
+MATCH RATES
+  modeling_station rows: 8615
+  modeling_station name-year-monitor keys: 8461
+  Stage B rows: 8483
+  Stage B name-year-monitor keys: 8461
+  Stage B event+monitor keys: 8483
+  Stage B Fire_Date missing: 0
+  modeling rows whose name-year-monitor key is in Stage B: 8615 / 8615
+
+DISTINCT Fire_Date COUNTS IN STAGE B (modeling keys)
+  0 dates: 0
+  1 date: 8439
+  >1 dates: 22
+
+DISTINCT Fire_Date COUNTS IN STAGE B (modeling rows)
+  0 dates: 0
+  1 date: 8439
+  >1 dates: 176
+
+CONFLICTS (same name+year+monitor, two Stage B dates)
+  Ambiguous keys: 22
+  Unambiguous keys (one Stage B date): 8439
+    WFIGS_RX | 2023 KNF RX Burning | 2023 | 30-029-0049: 2 dates
+    WFIGS_RX | 2023 KNF RX Burning | 2023 | 30-035-0022: 2 dates
+    WFIGS_RX | 2023 KNF RX Burning | 2023 | 30-063-0038: 2 dates
+    WFIGS_RX | 2024 KNF RX Burning | 2024 | 30-029-0049: 2 dates
+    WFIGS_RX | 2024 KNF RX Burning | 2024 | 30-035-0022: 2 dates
+    WFIGS_RX | 2024 KNF RX Burning | 2024 | 30-063-0038: 2 dates
+    WFIGS_RX | 2024 KNF RX Burning | 2024 | 30-099-0005: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-013-0001: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-031-0017: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-031-0019: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-049-0004: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-049-0026: 2 dates
+    WFIGS_RX | CHL #12 | 2021 | 30-093-0005: 2 dates
+    WFIGS_RX | RX Pintler Horse Pasture | 2019 | 30-013-0001: 2 dates
+    WFIGS_RX | RX Pintler Horse Pasture | 2019 | 30-031-0019: 2 dates
+    WFIGS_RX | RX Pintler Horse Pasture | 2019 | 30-049-0004: 2 dates
+    WFIGS_RX | RX Pintler Horse Pasture | 2019 | 30-049-0026: 2 dates
+    WFIGS_RX | RX Pintler Horse Pasture | 2019 | 30-093-0005: 2 dates
+    WFIGS_RX | RX-Antice Central | 2019 | 30-013-0001: 2 dates
+    WFIGS_RX | RX-Antice Central | 2019 | 30-049-0004: 2 dates
+    WFIGS_RX | RX-Antice Knob | 2019 | 30-013-0001: 2 dates
+    WFIGS_RX | RX-Camas Creek | 2019 | 30-013-0001: 2 dates
+
+CHL #12 2021 IN STAGE B
+  Dates: 2021-04-17, 2021-10-19
+  Monitors: 30-013-0001, 30-031-0017, 30-031-0019, 30-049-0004, 30-049-0026, 30-093-0005
+  Stage B rows: 12
+  Both 2021-04-17 and 2021-10-19 are present for the same name-year.
+    2021-04-17  30-013-0001  n=1
+    2021-04-17  30-031-0017  n=1
+    2021-04-17  30-031-0019  n=1
+    2021-04-17  30-049-0004  n=1
+    2021-04-17  30-049-0026  n=1
+    2021-04-17  30-093-0005  n=1
+    2021-10-19  30-013-0001  n=1
+    2021-10-19  30-031-0017  n=1
+    2021-10-19  30-031-0019  n=1
+    2021-10-19  30-049-0004  n=1
+    2021-10-19  30-049-0026  n=1
+    2021-10-19  30-093-0005  n=1
+
+FILES WRITTEN
+  data/modeling_station.csv: not written. That is the name-year table.
+  data/modeling_station_with_date.csv: 8483 event+monitor rows,
+  used by the event-date path only.
+  data/modeling_station_ambiguous_dates.csv: name-year-monitor keys
+  with more than one Stage B date.
+  The name-year 8,615-row table is not split and is not overwritten.
+

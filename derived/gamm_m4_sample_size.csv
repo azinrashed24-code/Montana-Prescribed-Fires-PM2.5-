@@ -1,0 +1,2 @@
+model,hourly_observations,n_fires,n_monitors,note
+M4,379433,761,21,Primary M4 sample. Hourly file is data/gamm/csv/step05_gamm_model_data.csv.gz. AIC in gamm_aic_model_comparison.csv.

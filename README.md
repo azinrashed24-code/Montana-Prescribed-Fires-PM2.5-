@@ -199,6 +199,13 @@ Counts are in `validation/downwind_missingness.txt`. A sensitivity table
 is in `results/Table_S_downwind_missing_sensitivity.csv` and does **not**
 replace the primary table.
 
+## Completeness sensitivity
+
+`completeness_sensitivity/` holds the PM2.5 data-completeness sensitivity
+analysis: `python completeness_sensitivity/run_completeness_sensitivity.py`.
+Results are in `completeness_sensitivity/RESULTS.txt`,
+`completeness_sensitivity_coefficients.csv` and `completeness_sensitivity.png`.
+
 ## Figure numbering
 
 - Figure 1 — fire locations / screens (`python code/make_figure_1_maps.py`; `results/figures/Figure_1_fire_locations_and_screening.png`)

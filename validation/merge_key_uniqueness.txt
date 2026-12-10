@@ -1,0 +1,66 @@
+Fire-event merge keys: name-year join vs event-date join.
+
+The checks in validation/REPRODUCTION_CHECK.txt compare
+regenerated numbers to the primary targets
+(during 4.55, n = 4,186 / 1,547). The event-date path is a
+sensitivity using date-level events.
+
+A. NAME-YEAR JOIN (primary analysis)
+  Original modeling rows: 8615
+  Unique fire-name/year/monitor keys: 8461
+  Rows after name-year join: 8663
+  Additional rows created by join: 48
+  Main adjusted sample: 4186
+  Unique-name-year adjusted sample: 4156 / coefficient about 4.47
+  max_daily.csv rows: 7101; unique name-year-monitor keys: 7095
+  fire_id clustering = cohort|name|year (does not split same-name burns).
+
+  Two 2021 CHL #12 burns share name and year:
+    2021-04-17 (inventory area 0.404686 ha)
+    2021-10-19 (inventory area 32.37488 ha)
+  The name-year join does not use Fire_Date, so the two dates
+  are not distinguished. Unique keys may carry Fire_Date from Stage B;
+  collision keys leave Fire_Date empty on the 8,615-row table.
+  max_daily keys that appear more than once: 6 (CHL #12).
+  After complete-case filters, only CHL #12 2021 at two monitors remains.
+    30-031-0017: 8 modeling copies × 2 max_daily copies = 16 joined rows;
+      disagreeing peak-daily (minus before): -0.1085 and 1.20625
+    30-093-0005: 8 modeling copies × 2 max_daily copies = 16 joined rows;
+      disagreeing peak-daily (minus before): 7.1588 and 8.7163
+  Six CHL #12 2021 monitor keys × 8 modeling copies = 48 extra rows
+  in the full join (8615 → 8663). After complete-case filters,
+  2 × (16 − 1) = 30 extra rows remain in the 4186 sample.
+  Complete-case keys that are not unique: CHL #12.
+  Extra rows beyond Fire_Name+Fire_Year+aqs_code: 30.
+  burned_area_fuel.csv is already unique on Fire_Name + Fire_Year
+  and does not inflate the join.
+
+  The primary path uses this name-year join
+  (during 4.55, n = 4,186 / 1,547).
+  The unique-name-year collapse (4.47, n = 4,156 / 1,547) is a
+  sensitivity only; it still collapses both CHL dates into one fire_id.
+  Comparison of that collapse: results/Table_S_merge_key_uniqueness.csv.
+
+B. EVENT-DATE JOIN (sensitivity; does not replace the primary table)
+  event_id = fire_cohort | Fire_Name | Fire_Year | Fire_Date (ISO date).
+  Join is on event_id + aqs_code after those keys are deduplicated.
+  Extras after the event join (full table): 0.
+  Extras after the event join (complete-case during): 0.
+  Both 2021 CHL #12 dates exist as separate events: 2021-04-17, 2021-10-19.
+  Monitors 30-031-0017 and 30-093-0005, peak-daily minus before by date:
+    2021-04-17  30-031-0017: peak-daily minus before = -0.1085
+    2021-04-17  30-093-0005: peak-daily minus before = 7.15884
+    2021-10-19  30-031-0017: peak-daily minus before = 1.20625
+    2021-10-19  30-093-0005: peak-daily minus before = 8.7163
+  CHL #12 2021 complete-case rows on the event-date path: 6.
+  Clustering = event_id (each CHL date is its own cluster).
+  Same fillna(0) clustered OLS as the primary recipe:
+    During: 4.45 (2.82–6.09), n = 4165 linkages / 1549 events / 1548 fires.
+    Peak: 7.57 (5.14–10.00), n = 4165 / 1549 / 1548.
+    After: 11.00 (6.60–15.40), n = 4170 / 1550 / 1549.
+  Full comparison: results/Table_S_event_id_sensitivity.csv.
+  Inspectable CHL #12 rows: results/Table_S_CHL12_2021_event_duplicates.csv.
+
+A PASS means regenerated numbers match the primary targets
+and the event-date sensitivity targets (during 4.45).
+

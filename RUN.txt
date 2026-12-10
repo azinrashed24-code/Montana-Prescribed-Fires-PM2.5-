@@ -1,0 +1,72 @@
+One command from the repository root (the folder that contains
+code/ and data/). Paths are resolved from each script file, not cwd.
+A clean copy of this folder is enough; leftover (1) files are not
+needed, and reconstruct is not a required first step.
+
+    python -m pip install -r requirements.txt
+    python code/run_analysis.py
+
+That script reads only data/*.csv and data/gamm/csv/*.csv.gz,
+writes tables/figures to results/, and writes the check reports
+to validation/. It does not overwrite data/.
+data/modeling_station_with_date.csv is shipped, so the event-date
+path runs without regenerating inputs.
+
+Required data/ files:
+    modeling_station.csv
+    modeling_station_with_date.csv   (shipped; optional to regenerate)
+    max_daily.csv
+    burned_area_fuel.csv
+    stage_b_daily.csv
+    stage_e_recovery.csv
+    inventory_rx.csv
+    inventory_wf.csv
+    rx_distance_wind.csv
+    bearing_panel.csv.gz
+    gamm/csv/step05_gamm_model_data.csv.gz
+    map/fire_points.csv
+    map/monitors.csv
+    map/montana.geojson
+
+A PASS: 111/111 line in validation/REPRODUCTION_CHECK.txt means Table 1, unadjusted
+means, adjusted 4.55 / 7.68 / 11.01, all six Table S1 interaction rows,
+recovery n / times / hourly %, GAMM n = 379,433 / 761 / 21 (counts only;
+coefficients / smooths / AIC were not refit), the S3 primary 4,186 / 1,547
+sample, and Figure 1 hexagon overlap ~0% matched the primary targets.
+The two unique-key extras = 0 checks PASS because the alternative
+dataset was deduplicated; they do not validate the name-year join.
+
+Run order if you want the pieces separately:
+
+    python code/run_analysis.py
+    python code/make_figure_1_maps.py
+    python code/make_figure_s1_rx_distance_wind.py
+    python code/make_figure_s2_distance_cutoffs.py
+    python code/make_figure_s3_bearing_screens.py
+    python code/gamm/check_gamm_n.py
+
+Optional, same data files:
+
+    python code/fit_adjusted_models.py
+    python code/fit_event_date.py
+    python code/report_event_date_covariate_provenance.py
+    python code/fit_event_id_sensitivity.py
+    python code/fit_type_by_log1p_area.py
+    python code/fit_distance_functional_form.py
+
+The provenance script can be run standalone (no OLS). It writes
+validation/event_date_covariate_provenance.txt.
+
+Optional regeneration of the shipped dated table (does not overwrite
+data/modeling_station.csv; not required before run_analysis.py):
+
+    python code/reconstruct_fire_date_from_stage_b.py
+
+The last command writes results/Table_S2_distance_functional_form.csv (AIC).
+
+Hourly GAMM M4 refit (R / mgcv; slow; not required for PASS):
+
+    Rscript code/gamm/step05_fit_gamm_main.R
+
+That reads data/gamm/csv/step05_gamm_model_data.csv.gz (~6 MB).
+Do not commit the uncompressed ~62 MB CSV.

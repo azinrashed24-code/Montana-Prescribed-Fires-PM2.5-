@@ -1,0 +1,79 @@
+=== Main model: bam (fREML) — full data ===
+Formula:
+PM25 ~ phase * downwind_f + s(distance_km, k = 10) + s(wind_speed, 
+    k = 8) + s(temp, k = 8) + s(humidity, k = 8) + s(hour, bs = "cc", 
+    k = 24) + s(day_of_year, bs = "cc", k = 12) + s(FireID, bs = "re") + 
+    s(MonitorID, bs = "re")
+
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+PM25 ~ phase * downwind_f + s(distance_km, k = 10) + s(wind_speed, 
+    k = 8) + s(temp, k = 8) + s(humidity, k = 8) + s(hour, bs = "cc", 
+    k = 24) + s(day_of_year, bs = "cc", k = 12) + s(FireID, bs = "re") + 
+    s(MonitorID, bs = "re")
+
+Parametric coefficients:
+                               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                     4.08603    0.63975   6.387 1.69e-10 ***
+phaseDuring                     0.28135    0.04905   5.736 9.70e-09 ***
+phaseAfter                      0.36461    0.03403  10.715  < 2e-16 ***
+downwind_fdownwind             -0.30589    0.03629  -8.430  < 2e-16 ***
+phaseDuring:downwind_fdownwind  0.11664    0.08366   1.394    0.163    
+phaseAfter:downwind_fdownwind   0.29366    0.04871   6.029 1.65e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Approximate significance of smooth terms:
+                   edf  Ref.df        F p-value    
+s(distance_km)   8.872   8.982    37.72  <2e-16 ***
+s(wind_speed)    5.069   5.618   714.83  <2e-16 ***
+s(temp)          6.454   6.843    32.54  <2e-16 ***
+s(humidity)      6.876   6.993   348.96  <2e-16 ***
+s(hour)         19.166  22.000   272.02  <2e-16 ***
+s(day_of_year)   9.902  10.000 88111.98  <2e-16 ***
+s(FireID)      726.956 760.000    84.21  <2e-16 ***
+s(MonitorID)    17.919  20.000 73354.09  <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+R-sq.(adj) =  0.233   Deviance explained = 23.5%
+fREML = 1.2584e+06  Scale est. = 44.097    n = 379433
+
+
+=== Reference: gamm() subsample (n=50000) ===
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+PM25 ~ phase * downwind_f + s(distance_km, k = 8) + s(wind_speed, 
+    k = 6) + s(temp, k = 6) + s(humidity, k = 6) + s(hour, bs = "cc", 
+    k = 12) + s(day_of_year, bs = "cc", k = 10)
+
+Parametric coefficients:
+                               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                     6.12722    0.11319  54.133  < 2e-16 ***
+phaseDuring                     0.52503    0.12907   4.068 4.76e-05 ***
+phaseAfter                      0.30346    0.08267   3.671 0.000242 ***
+downwind_fdownwind             -0.44153    0.09656  -4.572 4.83e-06 ***
+phaseDuring:downwind_fdownwind -0.10125    0.22284  -0.454 0.649566    
+phaseAfter:downwind_fdownwind   0.49473    0.12972   3.814 0.000137 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Approximate significance of smooth terms:
+                 edf Ref.df       F  p-value    
+s(distance_km) 3.153  3.153   8.219 1.36e-05 ***
+s(wind_speed)  2.851  2.851 166.664  < 2e-16 ***
+s(temp)        4.244  4.244   6.095 2.81e-05 ***
+s(humidity)    4.792  4.792  68.096  < 2e-16 ***
+s(hour)        9.016 10.000  81.823  < 2e-16 ***
+s(day_of_year) 7.510  8.000  40.283  < 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+R-sq.(adj) =  0.0706   
+  Scale est. = 40.338    n = 50000

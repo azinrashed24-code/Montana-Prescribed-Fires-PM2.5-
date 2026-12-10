@@ -1,0 +1,44 @@
+Name-year join vs event-corrected (Stage B) join.
+Both estimates are reported. Choosing which model is primary
+requires methodological review; this script does not replace 4.55.
+
+A. NAME-YEAR (labeled primary in this package; fire_id = cohort|name|year)
+  Assumptions: join and cluster on name+year; Fire_Date is not used;
+  same-name same-year burns (CHL #12 2021) share one fire_id and can
+  inflate the join. Reproducible complete-case During sample is 4,186 / 1,547.
+  During: 4.55 (2.91–6.19), n = 4186 / 1547.
+  Peak: 7.68 (5.24–10.12).
+  After: 11.01 (6.61–15.40), n = 4191 / 1548.
+  CI excludes 0: True.
+
+B. EVENT-DATE (sensitivity; event_id = cohort|name|year|date; Stage B dates)
+  Assumptions: one burn date is one event; cluster by event_id;
+  RX wind/downwind/season/area come from Stage B on the event date;
+  WF season/area come from Stage B; WF wind/downwind are copied from
+  the name-year modeling table because Stage B stores no WF wind.
+  Fuel is fire-year grain (see validation/event_date_covariate_provenance.txt).
+  During: 4.45 (2.82–6.09), n = 4165 / 1549 / 1548.
+  Peak: 7.57 (5.14–10.00).
+  After: 11.00 (6.60–15.40), n = 4170 / 1550 / 1549.
+  Event-join extras: 0.
+  CI excludes 0: True.
+  During difference (event minus name-year): -0.10 µg m-3.
+
+CHL #12 2021 same-event audit (Stage B event+monitor)
+  Dates: 2021-04-17, 2021-10-19.
+  April area ha: 0.404686; season: ['Spring'].
+  October area ha: 32.3749; season: ['Fall'].
+  Shared area values: none.
+  Shared wind values: none.
+  Shared peak-daily values: none.
+
+CHOICE OF PRIMARY MODEL
+  This comparison does not replace 4.55 with 4.45. CHL date splits,
+  extras = 0, and a CI that excludes 0 are not an automatic switch.
+  After wind and fuel provenance are verified, the event-date model
+  may be more defensible because size, season, and RX meteorology
+  belong to one Fire_Date. That is a possibility for methodological
+  review, not a recommendation produced by this script.
+
+The name-year 4.55 path remains in Table_S_event_id_sensitivity.csv
+and results/Table_adjusted_wildfire_vs_rx.csv.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Montana prescribed fire and wildfire PM2.5 analysis code, 2014–2024"
+message: If you use this code, please cite this analysis code.
+type: software
+authors:
+  - family-names: Azin
+license: MIT
+version: "0.1.0"
+date-released: "2026-10-26"

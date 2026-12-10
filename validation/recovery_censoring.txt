@@ -1,0 +1,20 @@
+Stage E recovery censoring: missing status vs fillna(1).
+
+recovery() uses fillna(1) so missing censored_no_return_to_before
+counts as not recovered by day +10. Those rows also have missing
+days_to_before_baseline_in_after, so they are not observed recoveries.
+They are not dropped as invalid. fillna(1) is what matches 9.4 / 27.9.
+Excluding missing rows does not match those percentages.
+
+Prescribed fire (n = 4885)
+  Missing censored_no_return_to_before: 48
+  Missing treated as censored (fillna(1)): 9.4%
+  Missing excluded (invalid): 8.5%
+
+Wildfire (n = 351)
+  Missing censored_no_return_to_before: 1
+  Missing treated as censored (fillna(1)): 27.9%
+  Missing excluded (invalid): 27.7%
+
+Reported recovery not-recovered-by-day-+10 percentages remain
+9.4% prescribed and 27.9% wildfire (fillna(1) column).

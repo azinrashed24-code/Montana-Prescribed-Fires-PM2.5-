@@ -1,0 +1,56 @@
+Event-date During complete-case covariates vs Stage B and the name-year table.
+Sample is the event-date complete-case During minus Before rows
+(n = 4165; RX 3856; WF 309).
+
+RX vs STAGE B (join on fire_cohort+Fire_Name+Fire_Year+Fire_Date+aqs_code)
+  RX rows: 3856
+  Wind match: 3856 / 3856 (Stage B non-missing 3856)
+  Downwind match: 3856 / 3856
+  Season match: 3856 / 3856
+  Area match: 3856 / 3856
+  Date alignment: the join is on Fire_Date, so matched rows are the same event date.
+
+WF WIND SOURCE
+  WF complete-case rows: 309
+  Stage B WF rows (full Stage B, not complete-case): 361
+  Stage B WF wind non-missing: 0
+  Stage B WF downwind non-missing: 0
+  Event-date vs Stage B wind match: 0 / 309
+  Event-date vs Stage B downwind match: 0 / 309
+  Event-date vs Stage B season match: 309 / 309
+  Event-date vs Stage B area match: 309 / 309
+  Stage B does not store wildfire wind or downwind. The event-date table
+  copies those fields from data/modeling_station.csv (name-year grain)
+  for unique name-year-monitor keys. Column name:
+  wind_speed_ms_during_mean (During-window mean, not a separate
+  ignition-hour extract). Packaged files do not include the hourly ISD
+  series used to compute that mean, so ignition-hour vs multi-day window
+  cannot be re-derived here.
+  WF wind match to name-year modeling_station (keep first name-year-monitor): 309 / 309
+  WF Fire_Date vs filled modeling_station Fire_Date: 309 / 309
+  WF Fire_Date vs inventory_wf Fire_Date: 309 / 309
+  All 309 WF complete-case keys have one Stage B date, so they can be
+  aligned to Fire_Date at the name-year-monitor grain. There are no
+  CHL-style name-year collisions among these 309 wildfire rows.
+
+FUEL GRAIN
+  File: data/burned_area_fuel.csv
+  Columns: cohort, Fire_Name, Fire_Year, frac_Grass, frac_Shrub, frac_Timber, dominant_fuel
+  Has a date column: False
+  Unique on Fire_Name+Fire_Year: True (2012 rows, 2012 name-year keys)
+  overlay_fuel() joins Fire_Name+Fire_Year only. That does not inflate
+  rows, but it does not assign event-specific fuel when two burns share
+  name+year. Source fuel in this package has no date, so a date join is
+  not possible.
+
+CHL #12 2021 FUEL (April vs October)
+  Fuel file rows for CHL #12 2021: 1
+  2021-04-17 Dominant_FuelGroup: Timber
+  2021-10-19 Dominant_FuelGroup: Timber
+  Both dates receive the same fire-year fuel row (Timber).
+
+S3 expanded-sample covariates are documented in
+validation/s3_expanded_sample_covariates.txt (bearing panel has
+distance/bearing/outcomes/downwind only; extra pairs inherit fire-level
+wind/fuel/season/area from the primary name-year sample).
+

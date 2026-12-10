@@ -1,0 +1,18 @@
+Figure S3 expanded-sample covariates (broader screens and no directional filter).
+
+data/bearing_panel.csv.gz columns: fire_cohort, Fire_Name, Fire_Year, aqs_code,
+Distance_km, Bearing_deg, during/peak/after outcomes, downwind_during.
+The panel does not store wind_speed_ms_during_mean, Dominant_FuelGroup,
+met_season, or area_ha.
+
+Narrower screens (75–105 and 60–120) subset the primary 4,186-row complete-case
+sample. Broader screens add extra fire–monitor pairs from the panel that stay
+within 300 km of the same primary fires. Those extra rows inherit fire-level
+area, fuel, season, and wind from the primary sample (median wind, first fuel,
+first season by fire_id = cohort|name|year). Downwind, distance, bearing, and
+outcomes for extras come from the panel; missing downwind is coded 0.
+
+Verified from packaged files: extra pairs do not have independently computed
+during-window wind or event-specific fuel at the extra monitor. Fire-level
+covariates are copied from the name-year primary sample. Pair-specific fields
+on extras are distance, bearing, outcomes, and panel downwind only.

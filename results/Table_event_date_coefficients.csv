@@ -1,0 +1,4 @@
+Outcome,Estimate,CI low,CI high,n linkages,n events,n fires,extra event-monitor rows,clustering
+During minus Before,4.452191983292278,2.817594583676076,6.08678938290848,4165,1549,1548,0,event_id = cohort|name|year|date
+Peak daily minus Before,7.570020467051591,5.135201822302433,10.004839111800749,4165,1549,1548,0,event_id = cohort|name|year|date
+After minus Before,11.002005144019554,6.601619682214002,15.402390605825106,4170,1550,1549,0,event_id = cohort|name|year|date

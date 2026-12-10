@@ -1,0 +1,3 @@
+Fire type,n linkages,"Median recovery, days","IQR q25, days","IQR q75, days","Censored, %",Mean % hours > 12 ug m-3,Mean % hours > 35.4 ug m-3
+Prescribed fire,4885,1.0,1.0,3.0,9.437052200614126,8.649358383053317,0.32946578864989257
+Wildfire,351,2.0,1.0,4.0,27.92022792022792,41.43896626844916,9.787499482804497

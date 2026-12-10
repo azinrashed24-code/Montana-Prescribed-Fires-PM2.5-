@@ -1,0 +1,43 @@
+section,Fire_Name,Fire_Year,Fire_Date,area_ha,aqs_code,n_modeling_copies,n_max_daily_copies,n_joined_complete_case,peak_daily_minus_before,delta_During_minus_Before,note
+event,CHL #12,2021,2021-04-17,0.404686,,,,,,,Two 2021 CHL #12 burns share name and year; the name-year join does not distinguish dates.
+event,CHL #12,2021,2021-10-19,32.37488,,,,,,,Two 2021 CHL #12 burns share name and year; the name-year join does not distinguish dates.
+monitor_key,CHL #12,2021,,,30-031-0017,8,2,16,-0.1085; 1.20625,,Disagreeing peak-daily values; 8 modeling copies x 2 max_daily copies = 16 joined rows (15 extras beyond one unique key).
+monitor_key,CHL #12,2021,,,30-093-0005,8,2,16,7.15884; 8.7163,,Disagreeing peak-daily values; 8 modeling copies x 2 max_daily copies = 16 joined rows (15 extras beyond one unique key).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,-1.1362777777777775,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,-1.1362777777777775,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,-1.1362777777777775,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,-1.1362777777777775,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,-0.7890555555555565,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,-0.7890555555555565,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,-0.7890555555555565,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,-0.7890555555555565,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,0.586805555555556,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,0.586805555555556,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,0.586805555555556,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,0.586805555555556,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,0.934027777777777,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,0.934027777777777,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,-0.1085000000000002,0.934027777777777,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-031-0017,,,,1.20625,0.934027777777777,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,3.28860946420729,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,3.28860946420729,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,3.28860946420729,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,3.28860946420729,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,7.97260155906895,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,7.97260155906895,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,7.97260155906895,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,7.97260155906895,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,1.058574879227053,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,1.058574879227053,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,1.058574879227053,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,1.058574879227053,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,5.742566974088713,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,5.742566974088713,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,7.158838932806324,5.742566974088713,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+complete_case_row,CHL #12,2021,,0.404686,30-093-0005,,,,8.716304347826089,5.742566974088713,One of 32 complete-case copies at the two monitors (30 extras beyond two unique keys).
+event_date_complete_case,CHL #12,2021,2021-04-17,0.404686,30-013-0001,,,,4.283298748353096,1.531909859464207,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).
+event_date_complete_case,CHL #12,2021,2021-04-17,0.404686,30-031-0017,,,,-0.1085000000000002,-1.136277777777778,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).
+event_date_complete_case,CHL #12,2021,2021-04-17,0.404686,30-031-0019,,,,3.310235507246378,1.961382850241546,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).
+event_date_complete_case,CHL #12,2021,2021-04-17,0.404686,30-093-0005,,,,7.158838932806324,3.2886094642072905,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).
+event_date_complete_case,CHL #12,2021,2021-10-19,32.37488,30-013-0001,,,,3.575698051948052,1.987404401154401,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).
+event_date_complete_case,CHL #12,2021,2021-10-19,32.37488,30-031-0017,,,,1.20625,0.9340277777777776,Event-date path: one row per event_id + monitor (two 2021 dates are separate events).

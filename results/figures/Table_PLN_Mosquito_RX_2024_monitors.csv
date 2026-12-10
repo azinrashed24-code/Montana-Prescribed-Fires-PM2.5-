@@ -1,0 +1,16 @@
+No.,Station,AQS code,Distance (km),Bearing (°),Status
+1,Thompson Falls,30-089-0007,12.7,127.7,Kept
+2,Libby,30-053-0018,81.2,355.1,Not kept: outside 45°–135°
+3,Kalispell,30-029-0047,104.5,54.8,Not kept: no usable PM2.5
+4,Whitefish,30-029-0009,116.9,45.1,Not kept: no usable PM2.5
+5,Frenchtown,30-063-0037,117.8,127.5,Kept
+6,Flathead Valley,30-029-0049,122.3,50.0,Kept
+7,Missoula,30-063-0024,141.8,129.6,Kept
+8,Seeley Lake,30-063-0038,158.7,109.3,Kept
+9,Hamilton,30-081-0007,186.2,147.6,Not kept: outside 45°–135°
+10,Choteau,30-099-0005,244.7,84.7,Kept
+11,Cut Bank,30-035-0022,252.4,64.3,Kept
+12,Sleeping Giant,30-049-0004,277.1,107.8,Kept
+13,Helena,30-049-0026,283.4,112.0,Kept
+14,Butte,30-093-0005,291.0,128.3,Kept
+15,Great Falls,30-013-0001,312.2,91.9,Not kept: >300 km

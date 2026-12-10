@@ -1,0 +1,7 @@
+python 3.12.10
+pandas 3.0.2
+numpy 2.4.2
+statsmodels 0.14.6
+matplotlib 3.10.8
+R 4.5.1
+mgcv 1.9.3
